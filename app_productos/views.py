@@ -1,4 +1,5 @@
 
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 
 from .models import (
@@ -132,4 +133,23 @@ def detalle_productos(request, pk):
         'especificaciones': especificaciones,
         'relacionados': relacionados,
         'categorias': Categoria.objects.all(),
+    })
+
+def buscar_productos(request):
+    q = request.GET.get('q', '').strip()
+    productos = Producto.objects.none()
+
+    if q:
+        productos = Producto.objects.filter(
+            Q(nombre__icontains=q) |
+            Q(marca__icontains=q) |
+            Q(categoria__nombre__icontains=q),
+            stock__gt=0
+        )
+
+    return render(request, 'app_productos/buscar.html', {
+        'q': q,
+        'productos': productos,
+        'categorias': Categoria.objects.all(),
+        'tipo_submenu': 'categorias',
     })
