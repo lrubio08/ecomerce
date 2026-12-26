@@ -1,0 +1,738 @@
+[
+{
+  "model": "app_productos.categoria",
+  "pk": 1,
+  "fields": {
+    "nombre": "Smartphone",
+    "slug": "smartphone",
+    "imagen_banner": "banners/banner_smartphones_ZVNdu4i.png"
+  }
+},
+{
+  "model": "app_productos.categoria",
+  "pk": 2,
+  "fields": {
+    "nombre": "Pc Escritorio",
+    "slug": "pc-escritorio",
+    "imagen_banner": "banners/banner_pc_escritorio_ffmZsA4.png"
+  }
+},
+{
+  "model": "app_productos.categoria",
+  "pk": 3,
+  "fields": {
+    "nombre": "Televisor",
+    "slug": "televisor",
+    "imagen_banner": "banners/banner_televisor_wX6YZq3.png"
+  }
+},
+{
+  "model": "app_productos.categoria",
+  "pk": 4,
+  "fields": {
+    "nombre": "Notebook",
+    "slug": "notebook",
+    "imagen_banner": "banners/banner_notebook_rB4pEVH.png"
+  }
+},
+{
+  "model": "app_productos.categoria",
+  "pk": 5,
+  "fields": {
+    "nombre": "Tablet",
+    "slug": "tablet",
+    "imagen_banner": "banners/banner_tablets_Dur2hG1.png"
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 1,
+  "fields": {
+    "nombre": "Pantalla",
+    "tipo": "numero",
+    "unidad": "pulgadas"
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 2,
+  "fields": {
+    "nombre": "Tipo de pantalla",
+    "tipo": "texto",
+    "unidad": ""
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 3,
+  "fields": {
+    "nombre": "Frecuencia de actualizacion",
+    "tipo": "numero",
+    "unidad": "Hz"
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 4,
+  "fields": {
+    "nombre": "Procesador",
+    "tipo": "texto",
+    "unidad": ""
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 5,
+  "fields": {
+    "nombre": "RAM",
+    "tipo": "numero",
+    "unidad": "GB"
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 6,
+  "fields": {
+    "nombre": "Alamacencamiento",
+    "tipo": "numero",
+    "unidad": "GB"
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 7,
+  "fields": {
+    "nombre": "Camara principal",
+    "tipo": "numero",
+    "unidad": "MP"
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 8,
+  "fields": {
+    "nombre": "Bateria",
+    "tipo": "numero",
+    "unidad": "mAh"
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 9,
+  "fields": {
+    "nombre": "Sistema operativo",
+    "tipo": "texto",
+    "unidad": ""
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 10,
+  "fields": {
+    "nombre": "Color",
+    "tipo": "texto",
+    "unidad": ""
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 11,
+  "fields": {
+    "nombre": "Peso",
+    "tipo": "numero",
+    "unidad": "g"
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 12,
+  "fields": {
+    "nombre": "Marca",
+    "tipo": "texto",
+    "unidad": ""
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 13,
+  "fields": {
+    "nombre": "Resolucion",
+    "tipo": "texto",
+    "unidad": ""
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 14,
+  "fields": {
+    "nombre": "Conectividad",
+    "tipo": "texto",
+    "unidad": ""
+  }
+},
+{
+  "model": "app_productos.atributoproducto",
+  "pk": 15,
+  "fields": {
+    "nombre": "Tarjeta Grafica",
+    "tipo": "texto",
+    "unidad": ""
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 1,
+  "fields": {
+    "categoria": 1,
+    "atributo": 1,
+    "es_filtrable": true,
+    "orden": 1
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 2,
+  "fields": {
+    "categoria": 1,
+    "atributo": 2,
+    "es_filtrable": false,
+    "orden": 2
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 3,
+  "fields": {
+    "categoria": 1,
+    "atributo": 3,
+    "es_filtrable": false,
+    "orden": 3
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 4,
+  "fields": {
+    "categoria": 1,
+    "atributo": 4,
+    "es_filtrable": true,
+    "orden": 4
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 5,
+  "fields": {
+    "categoria": 1,
+    "atributo": 5,
+    "es_filtrable": true,
+    "orden": 5
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 6,
+  "fields": {
+    "categoria": 1,
+    "atributo": 6,
+    "es_filtrable": true,
+    "orden": 6
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 7,
+  "fields": {
+    "categoria": 1,
+    "atributo": 7,
+    "es_filtrable": false,
+    "orden": 7
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 8,
+  "fields": {
+    "categoria": 1,
+    "atributo": 8,
+    "es_filtrable": false,
+    "orden": 8
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 9,
+  "fields": {
+    "categoria": 1,
+    "atributo": 9,
+    "es_filtrable": false,
+    "orden": 9
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 10,
+  "fields": {
+    "categoria": 1,
+    "atributo": 10,
+    "es_filtrable": true,
+    "orden": 10
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 11,
+  "fields": {
+    "categoria": 1,
+    "atributo": 11,
+    "es_filtrable": false,
+    "orden": 11
+  }
+},
+{
+  "model": "app_productos.categoriaatributo",
+  "pk": 12,
+  "fields": {
+    "categoria": 1,
+    "atributo": 12,
+    "es_filtrable": true,
+    "orden": 0
+  }
+},
+{
+  "model": "app_productos.producto",
+  "pk": 1,
+  "fields": {
+    "nombre": "Samsung Galaxy S24",
+    "tipo": "smartphone",
+    "descripcion": "Gama alta compacta, pantalla de 6,2\" y cámara triple",
+    "precio": "699990",
+    "categoria": 1,
+    "marca": "Samsung",
+    "modelo": "Galaxy S24",
+    "stock": 10,
+    "imagen": "productos/S23.webp",
+    "destacado": false
+  }
+},
+{
+  "model": "app_productos.producto",
+  "pk": 2,
+  "fields": {
+    "nombre": "Samsung Galaxy A55",
+    "tipo": "smartphone",
+    "descripcion": "Gama media con pantalla grande y batería de larga duración",
+    "precio": "399990",
+    "categoria": 1,
+    "marca": "Samsung",
+    "modelo": "Galaxy A55 5G",
+    "stock": 10,
+    "imagen": "productos/S23.png",
+    "destacado": false
+  }
+},
+{
+  "model": "app_productos.producto",
+  "pk": 3,
+  "fields": {
+    "nombre": "Smart TV 65\" Ultra HD",
+    "tipo": "televisores",
+    "descripcion": "Disfruta de una experiencia visual inigualable con colores vivos y brillo espectacular, ideal para transformar sala.",
+    "precio": "1200000",
+    "categoria": 3,
+    "marca": "Samsung",
+    "modelo": "Samsung-XT-507",
+    "stock": 10,
+    "imagen": "productos/televisorDestacados.png",
+    "destacado": true
+  }
+},
+{
+  "model": "app_productos.producto",
+  "pk": 4,
+  "fields": {
+    "nombre": "PC Gamer Alientech",
+    "tipo": "pc_escritorio",
+    "descripcion": "Experimenta un rendimiento sin límites con la PC Gamer Alientech, diseñada para juegos exigentes y multitarea de alto rendimiento, ideal para los amantes del gaming.",
+    "precio": "2999000",
+    "categoria": 2,
+    "marca": "AlienTech",
+    "modelo": "Gamer i7",
+    "stock": 5,
+    "imagen": "productos/computadorDestacados_1.png",
+    "destacado": true
+  }
+},
+{
+  "model": "app_productos.producto",
+  "pk": 5,
+  "fields": {
+    "nombre": "Smartphone X Pro Max",
+    "tipo": "smartphone",
+    "descripcion": "Experimenta un rendimiento excepcional y una calidad fotográfica de nivel profesional con el Smartphone X Pro Max, diseñado para llevar tu experiencia móvil al siguiente nivel.",
+    "precio": "899000",
+    "categoria": 1,
+    "marca": "Apple",
+    "modelo": "X Pro Max",
+    "stock": 12,
+    "imagen": "productos/celularesDestacados.png",
+    "destacado": true
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 1,
+  "fields": {
+    "producto": 1,
+    "atributo": 1,
+    "valor": "6.2"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 2,
+  "fields": {
+    "producto": 2,
+    "atributo": 1,
+    "valor": "6.6"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 3,
+  "fields": {
+    "producto": 1,
+    "atributo": 2,
+    "valor": "Dynamic AMOLED 2X"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 4,
+  "fields": {
+    "producto": 2,
+    "atributo": 2,
+    "valor": "Super AMOLED"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 5,
+  "fields": {
+    "producto": 1,
+    "atributo": 3,
+    "valor": "120"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 6,
+  "fields": {
+    "producto": 2,
+    "atributo": 3,
+    "valor": "120"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 7,
+  "fields": {
+    "producto": 1,
+    "atributo": 4,
+    "valor": "Exynos 2400"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 8,
+  "fields": {
+    "producto": 2,
+    "atributo": 4,
+    "valor": "Exynos 1480"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 9,
+  "fields": {
+    "producto": 1,
+    "atributo": 5,
+    "valor": "8"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 10,
+  "fields": {
+    "producto": 2,
+    "atributo": 5,
+    "valor": "8"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 11,
+  "fields": {
+    "producto": 1,
+    "atributo": 6,
+    "valor": "256"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 12,
+  "fields": {
+    "producto": 2,
+    "atributo": 6,
+    "valor": "256"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 13,
+  "fields": {
+    "producto": 1,
+    "atributo": 7,
+    "valor": "50"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 14,
+  "fields": {
+    "producto": 2,
+    "atributo": 7,
+    "valor": "50"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 15,
+  "fields": {
+    "producto": 1,
+    "atributo": 8,
+    "valor": "4000"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 16,
+  "fields": {
+    "producto": 2,
+    "atributo": 8,
+    "valor": "5000"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 17,
+  "fields": {
+    "producto": 1,
+    "atributo": 9,
+    "valor": "Android 14 (One UI 6.1)"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 18,
+  "fields": {
+    "producto": 2,
+    "atributo": 9,
+    "valor": "Android 14 (One UI 6.1)"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 19,
+  "fields": {
+    "producto": 1,
+    "atributo": 10,
+    "valor": "Onyx Black"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 20,
+  "fields": {
+    "producto": 2,
+    "atributo": 10,
+    "valor": "Awesome Navy"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 21,
+  "fields": {
+    "producto": 1,
+    "atributo": 11,
+    "valor": "167"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 22,
+  "fields": {
+    "producto": 2,
+    "atributo": 11,
+    "valor": "213"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 23,
+  "fields": {
+    "producto": 3,
+    "atributo": 9,
+    "valor": "Android"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 24,
+  "fields": {
+    "producto": 3,
+    "atributo": 13,
+    "valor": "4K UHD"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 25,
+  "fields": {
+    "producto": 3,
+    "atributo": 14,
+    "valor": "Wi-Fi y HDR"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 26,
+  "fields": {
+    "producto": 3,
+    "atributo": 12,
+    "valor": "Samsung"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 27,
+  "fields": {
+    "producto": 3,
+    "atributo": 1,
+    "valor": "65"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 28,
+  "fields": {
+    "producto": 4,
+    "atributo": 4,
+    "valor": "Intel Core i7 10ª Gen"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 29,
+  "fields": {
+    "producto": 4,
+    "atributo": 15,
+    "valor": "NVIDIA RTX 3070"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 30,
+  "fields": {
+    "producto": 4,
+    "atributo": 5,
+    "valor": "NVIDIA RTX 3070"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 31,
+  "fields": {
+    "producto": 4,
+    "atributo": 6,
+    "valor": "1 TB SSD"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 32,
+  "fields": {
+    "producto": 5,
+    "atributo": 1,
+    "valor": "AMOLED de 6.5\""
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 33,
+  "fields": {
+    "producto": 5,
+    "atributo": 7,
+    "valor": "Triple Cámara 48 MP"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 34,
+  "fields": {
+    "producto": 5,
+    "atributo": 8,
+    "valor": "4500 mAh"
+  }
+},
+{
+  "model": "app_productos.valoratributo",
+  "pk": 35,
+  "fields": {
+    "producto": 5,
+    "atributo": 4,
+    "valor": "Octa-Core"
+  }
+},
+{
+  "model": "app_productos.filtro",
+  "pk": 1,
+  "fields": {
+    "nombre": "Marca",
+    "slug": "marca",
+    "categoria": 1
+  }
+},
+{
+  "model": "app_productos.opcionfiltro",
+  "pk": 1,
+  "fields": {
+    "filtro": 1,
+    "valor": "Samsung"
+  }
+},
+{
+  "model": "app_productos.opcionfiltro",
+  "pk": 2,
+  "fields": {
+    "filtro": 1,
+    "valor": "Apple"
+  }
+},
+{
+  "model": "app_productos.opcionfiltro",
+  "pk": 3,
+  "fields": {
+    "filtro": 1,
+    "valor": "Xiaomi"
+  }
+},
+{
+  "model": "app_productos.opcionfiltro",
+  "pk": 4,
+  "fields": {
+    "filtro": 1,
+    "valor": "Motorola"
+  }
+}
+]
