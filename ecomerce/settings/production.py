@@ -35,7 +35,7 @@ SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 
 
-SUPABASE_REF = os.environ["fqdiqvyabplybxbqowhl"]
+SUPABASE_REF = "fqdiqvyabplybxbqowhl"
 STORAGES = {
     "default": {
         "BACKEND": "storages.backends.s3.S3Storage",
@@ -51,7 +51,7 @@ STORAGES = {
             "file_overwrite": False,
         },
     },
-    # Si ya usas WhiteNoise, pon aquí el backend que tenías
+
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
