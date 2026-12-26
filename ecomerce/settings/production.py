@@ -1,3 +1,5 @@
+import os
+
 import dj_database_url
 from decouple import Csv, config
 
@@ -31,3 +33,26 @@ STORAGES = {
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
+
+
+SUPABASE_REF = os.environ["fqdiqvyabplybxbqowhl"]
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": "media",
+            "endpoint_url": os.environ["SUPABASE_S3_ENDPOINT"],
+            "region_name": os.environ["SUPABASE_S3_REGION"],
+            "access_key": os.environ["SUPABASE_S3_KEY"],
+            "secret_key": os.environ["SUPABASE_S3_SECRET"],
+            "custom_domain": f"{SUPABASE_REF}.supabase.co/storage/v1/object/public/media",
+            "addressing_style": "path",
+            "querystring_auth": False,
+            "file_overwrite": False,
+        },
+    },
+    # Si ya usas WhiteNoise, pon aquí el backend que tenías
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
