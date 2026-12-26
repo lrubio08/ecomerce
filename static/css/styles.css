@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@400;600&display=swap');
-
 body {
     background: linear-gradient(135deg, #008080, #191970);
     font-family: 'Roboto', sans-serif;
@@ -29,14 +28,16 @@ h3,
     border-radius: 50%;
 }
 
+
+/*sección Carrusel*/
+
 .carrusel-contenedor {
-    height: 400px;
     overflow: hidden;
 }
 
-.carrusel-imagen {
-    height: 100%;
+.carrusel-imagen img {
     width: 100%;
+    aspect-ratio: 3 / 1;
     object-fit: cover;
 }
 
@@ -93,7 +94,6 @@ a.custom-button:hover {
     box-shadow: 4px 4px 7px rgba(0, 0, 0, 0.3);
     transform: translateY(-2px);
 }
-
 
 
 /*seccion categorias */

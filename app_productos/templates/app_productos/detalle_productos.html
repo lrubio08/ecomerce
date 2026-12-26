@@ -27,11 +27,11 @@
 
     {% if especificaciones %}
     <h3 class="mt-4">Especificaciones</h3>
-    <table class="table">
+    <table class="table custom-table">
         {% for e in especificaciones %}
-        <tr>
-            <th>{{ e.atributo.nombre }}</th>
-            <td>{{ e.valor }} {{ e.atributo.unidad }}</td>
+        <tr class="custom-fila">
+            <th class="custom-fila">{{ e.atributo.nombre }}</th>
+            <td class="custom-fila">{{ e.valor }} {{ e.atributo.unidad }}</td>
         </tr>
         {% endfor %}
     </table>

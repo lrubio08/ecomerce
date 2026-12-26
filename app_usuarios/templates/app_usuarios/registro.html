@@ -8,7 +8,7 @@
 
     <div class="row d-flex align-content-center justify-content-center">
 
-        <div class="col-6">
+        <div class="col-12 col-lg-6">
             <div class="section-divider"></div>
             <form class="form-registro" method="POST" action="{% url 'registro' %}">
                 {% csrf_token %}
@@ -65,7 +65,7 @@
                 </div>
                 <button type="submit " class=" custom-button w-100 mb-3 ">Registrarse</button>
                 <div class="row d-flex align-content-center">
-                    <div class=" col-6 text-start">
+                    <div class="col-12 col-lg-6 text-start">
                         <p class="text-center me-2">¿Ya tienes una cuenta? <a href=" {% url 'login' %} " class="text-link ">Inicia Sesión</a></p>
                     </div>
                 </div>
@@ -75,9 +75,6 @@
 
 </div>
 
-{% block scripts %}
-{{ block.super }}
+{% block scripts %} {{ block.super }}
 <script src="{% static 'js/ScriptRegistro.js' %}"></script>
-{% endblock scripts%}
-
-{% endblock content %}
+{% endblock scripts%} {% endblock content %}

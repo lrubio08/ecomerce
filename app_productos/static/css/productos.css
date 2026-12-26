@@ -9,3 +9,17 @@
     padding: 15px;
     border-radius: 5px;
 }
+
+.custom-table {
+    background-color: transparent !important;
+    color: white !important;
+    box-shadow: 4px 4px 7px rgba(246, 248, 150, 0.842);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border: none !important;
+}
+
+.custom-fila {
+    background-color: transparent !important;
+    color: white !important;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}

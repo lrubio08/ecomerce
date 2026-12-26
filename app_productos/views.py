@@ -28,7 +28,8 @@ def productos_por_categoria(request, slug):
         'imagen_banner': categoria.imagen_banner.url if categoria.imagen_banner else None,
         'productos': resultado['productos'],
         'categoria': categoria,
-        'filtros': Filtro.objects.filter(categoria=categoria),  # sistema viejo, lo quitamos después
+        'categorias': Categoria.objects.all(),
+        'filtros': Filtro.objects.filter(categoria=categoria),
         'filtros_dinamicos': filtros_dinamicos,
         'filtros_aplicados': resultado['aplicados'],
         'tipo_submenu': 'filtros',
@@ -109,8 +110,6 @@ def aplicar_filtros(request, productos_base):
 
 def detalle_productos(request, pk):
     producto = get_object_or_404(Producto, pk=pk)
-
-    # Valores de atributos del producto (RAM, pantalla, etc.)
     orden = dict(
         CategoriaAtributo.objects
         .filter(categoria=producto.categoria)
@@ -132,4 +131,5 @@ def detalle_productos(request, pk):
         'producto': producto,
         'especificaciones': especificaciones,
         'relacionados': relacionados,
+        'categorias': Categoria.objects.all(),
     })
