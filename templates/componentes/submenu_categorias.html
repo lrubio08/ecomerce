@@ -6,7 +6,7 @@
                     Categorías
                 </button>
                 <ul class="dropdown-menu sub-menu">
-                    {% for categoria in categorias %}
+                    {{ categorias|length }} {% for categoria in categorias %}
                     <li>
                         <a class="dropdown-item" href="{% url 'productos_por_categoria' slug=categoria.slug %}">
                             {{ categoria.nombre }}

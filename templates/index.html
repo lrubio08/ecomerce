@@ -93,8 +93,16 @@
                             </ul>
                             <p class="card-text mt-auto">{{ producto.descripcion|truncatechars:150 }}</p>
                             <a href="{% url 'detalle_productos' producto.pk %}" class="custom-button-card mt-2">Ver más
-                                detalles</a>
-                            <a href="#" class="custom-button-card mt-2">Añadir al carrito</a>
+                                detalles</a> {% if producto.stock > 0 %}
+                            <p>Stock disponible: {{ producto.stock }}</p>
+                            <form method="post" action="{% url 'carrito:agregar' producto.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="cantidad" value="1">
+                                <button type="submit" class="custom-button-card w-100">Agregar al carrito</button>
+                            </form>
+                            {% else %}
+                            <p>Sin stock</p>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -118,6 +126,7 @@
                 <li>- Envíos gratis</li>
                 <li>- Compra segura</li>
                 <li>- Soporte 24/7</li>
+
             </ul>
         </section>
     </main>

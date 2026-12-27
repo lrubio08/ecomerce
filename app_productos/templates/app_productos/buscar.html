@@ -12,7 +12,16 @@
                 <div class="card-body d-flex flex-column">
                     <h5>{{ p.nombre }}</h5>
                     <p class="fw-bold mt-auto">{{ p.precio|clp }}</p>
-                    <a href="/productos/detalle_productos/{{ p.id }}/" class="custom-button-card">Ver más detalles</a>
+                    <a href="/productos/detalle_productos/{{ p.id }}/" class="custom-button-card">Ver más detalles</a> {% if producto.stock > 0 %}
+                    <p>Stock disponible: {{ producto.stock }}</p>
+                    <form method="post" action="{% url 'carrito:agregar' producto.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="cantidad" value="1">
+                        <button type="submit" class="btn btn-outline-light w-100">Agregar al carrito</button>
+                    </form>
+                    {% else %}
+                    <p>Sin stock</p>
+                    {% endif %}
                 </div>
             </div>
         </div>

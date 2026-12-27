@@ -14,7 +14,9 @@
 
             {% if producto.stock > 0 %}
             <p>Stock disponible: {{ producto.stock }}</p>
-            <form method="post" action="#"> {# aquí irá la URL del carrito #} {% csrf_token %}
+            <form method="post" action="{% url 'carrito:agregar' producto.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="cantidad" value="1">
                 <button type="submit" class="btn btn-outline-light w-100">Agregar al carrito</button>
             </form>
             {% else %}

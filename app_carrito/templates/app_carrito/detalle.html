@@ -1,0 +1,68 @@
+{% extends '../base.html' %} {% load formato %} {% load static %} {% block title %} Buscar: {{q}} | SmartTech {% endblock title %} {% block estilos %} {{ block.super }}
+
+<link rel="stylesheet" href="{% static 'css/carrito.css' %}"> {% endblock estilos %} {% block content %}
+
+<div class="container">
+    <div class="row">
+        <div class="col">
+            {% if messages %} {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %} {% endif %} {% if items %}
+            <table class="table custom-table">
+                {% for e in especificaciones %}
+                <tr class="custom-fila">
+                    <th class="custom-fila">{{ e.atributo.nombre }}</th>
+                    <td class="custom-fila">{{ e.valor }} {{ e.atributo.unidad }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            <table class="table custom-table">
+                <thead>
+                    <tr class="custom-fila">
+                        <th class="custom-fila">Producto</th>
+                        <th class="custom-fila">Precio</th>
+                        <th class="custom-fila">Cantidad</th>
+                        <th class="custom-fila">Subtotal</th>
+                        <th class="custom-fila">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="custom-fila">
+                    {% for item in items %}
+                    <tr>
+                        <td class="custom-fila">{{ item.productos.nombre }}</td>
+                        <td class="custom-fila">{{ item.productos.precio|clp }}</td>
+                        <td class="custom-fila">
+                            <form action="{% url 'carrito:actualizar' item.id %}" method="post">
+                                {% csrf_token %}
+                                <input class="custom-fila" type="number" name="cantidad" value="{{ item.cantidad }}" min="0" max="{{ item.productos.stock }}">
+                                <button class="custom-fila" type="submit">Actualizar</button>
+                            </form>
+                        </td>
+                        <td class="custom-fila">{{ item.subtotal|clp }}</td>
+                        <td class="custom-fila">
+                            <form action="{% url 'carrito:eliminar' item.id %}" method="post">
+                                {% csrf_token %}
+                                <button class="custom-fila" type="submit">Quitar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 my-3">
+                <a href="{% url 'index' %}" class="btn btn-outline-light">Seguir comprando</a>
+                <span class="fw-bold fs-5">Total: {{ carrito.total|clp }}</span>
+            </div>
+            <!-- Cuando hagamos app_pedidos, aquí irá el botón a checkout -->
+            {% else %}
+            <div class="text-center py-5">
+                <h2>Tu carrito está vacío</h2>
+                <p class="opacity-75">Explora nuestros productos y agrega los que te gusten.</p>
+                <a href="{% url 'index' %}" class="btn btn-outline-light">Seguir comprando</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock content %}
