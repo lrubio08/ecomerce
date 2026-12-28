@@ -9,7 +9,6 @@ https://docs.djangoproject.com/en/5.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
-
 from pathlib import Path
 
 from decouple import config
@@ -106,7 +105,9 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'es-cl'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Santiago'
+
+
 
 USE_I18N = True
 
@@ -152,4 +153,9 @@ LOGGING = {
         'level': 'DEBUG',
     },
 }
+
+# integracion pasarela de pago WebPay
+WEBPAY_ENVIRONMENT = config("WEBPAY_ENVIRONMENT", "INTEGRATION")
+WEBPAY_COMMERCE_CODE = config("WEBPAY_COMMERCE_CODE")
+WEBPAY_API_KEY = config("WEBPAY_API_KEY")
 

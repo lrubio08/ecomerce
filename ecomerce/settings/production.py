@@ -1,4 +1,3 @@
-import os
 
 import dj_database_url
 from decouple import Csv, config
@@ -41,10 +40,10 @@ STORAGES = {
         "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {
             "bucket_name": "media",
-            "endpoint_url": os.environ["SUPABASE_S3_ENDPOINT"],
-            "region_name": os.environ["SUPABASE_S3_REGION"],
-            "access_key": os.environ["SUPABASE_S3_KEY"],
-            "secret_key": os.environ["SUPABASE_S3_SECRET"],
+            "endpoint_url": config["SUPABASE_S3_ENDPOINT"],
+            "region_name": config["SUPABASE_S3_REGION"],
+            "access_key": config["SUPABASE_S3_KEY"],
+            "secret_key": config["SUPABASE_S3_SECRET"],
             "custom_domain": f"{SUPABASE_REF}.supabase.co/storage/v1/object/public/media",
             "addressing_style": "path",
             "querystring_auth": False,
@@ -56,3 +55,5 @@ STORAGES = {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
 }
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

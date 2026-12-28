@@ -8,6 +8,10 @@
         {% endfor %}
     </ul>
     <p class="fw-bold fs-5">Total: {{ pedido.monto_total|clp }}</p>
+    <form method="post" action="{% url 'pagos:iniciar_webpay' %}" class="mb-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-light">Pagar con Webpay</button>
+    </form>
     <a href="{% url 'carrito:checkout' %}" class="btn btn-outline-light">Corregir datos</a>
 </div>
 {% endblock content %}

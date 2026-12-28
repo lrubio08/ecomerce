@@ -1,0 +1,57 @@
+{% extends 'base.html' %} {% load formato %} {% block title %}Pedido {{ pedido.codigo_orden }} | SmartTech{% endblock title %} {% load tz %} {% block content %}
+<div class="container py-5" style="max-width: 720px;">
+    <div class="card custom-card ">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h2 class="mb-1">Detalle de la Orden</h2>
+                    <p class=" mb-0">
+                        Código de compra : {{ pedido.codigo_orden|slice:":8" }}
+                    </p>
+                    <p class=" mb-0">
+                        Feha y ahora de compra: {% localtime on %} {{ pedido.creado_en|date:"d/m/Y H:i" }} {% endlocaltime %}
+                    </p>
+                </div>
+                <span class="badge bg-success fs-6">{{ pedido.get_estado_display }}</span>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <h3 class="h6 text-uppercase  mb-3">Datos del comprador</h3>
+            <p class="mb-1"><strong>{{ pedido.nombre }} {{ pedido.apellido }}</strong></p>
+            {% if pedido.rut %}
+            <p class="mb-1">RUT: {{ pedido.rut }}</p>
+            {% endif %}
+            <p class="mb-1">Correo: {{ pedido.correo }}</p>
+            <p class="mb-1">Teléfono: {{ pedido.telefono }}</p>
+            <p class="mb-3">Dirección: {{ pedido.direccion }}, {{ pedido.comuna }}, {{ pedido.ciudad }}</p>
+
+            <div class="section-divider"></div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="h5 mb-0">Total</span>
+                <span class="h4 mb-0 fw-bold">{{ pedido.monto_total|clp }}</span>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="text-uppercase small mb-2">Productos comprados</div>
+            <ul class="list-group  list-group-flush mb-3">
+                {% for item in pedido.items.all %}
+                <li class="list-group-item custom-list px-0 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-semibold">{{ item.producto.nombre }}</div>
+                        <small class="">Cantidad: {{ item.cantidad }}</small>
+                    </div>
+                    <span class="fw-semibold">{{ item.subtotal|clp }}</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item px-0 text-muted">Sin detalle de productos registrado.</li>
+                {% endfor %}
+            </ul>
+
+            <a href="/" class="btn custom-button-card">Volver a la tienda</a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

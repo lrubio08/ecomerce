@@ -1,0 +1,14 @@
+{% extends 'base.html' %} {% load formato %} {% block title %}Resultado del pago | SmartTech{% endblock title %} {% block content %}
+<div class="container py-5">
+    <div class="card custom-card mx-auto p-4 text-center" style="max-width: 520px;">
+        {% if pedido.estado == "PAGADA" %}
+        <h2>¡Pago aprobado!</h2>
+        <p>Orden {{ pedido.id }} · Total {{ pedido.monto_total|clp }}</p>
+        {% else %}
+        <h2>El pago no se realizó</h2>
+        <p>Tus productos siguen en el carrito.</p>
+        {% endif %}
+        <a class="custom-button-card" href="{% url 'pedidos:detalle_orden' pedido.codigo_orden %}">Ver detalle de la orden</a>
+    </div>
+</div>
+{% endblock content %}
