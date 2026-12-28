@@ -112,7 +112,8 @@ a.custom-button:hover {
     background: linear-gradient(to right, #1c1c41, #157777) !important;
 }
 
-.card .custom-button-card {
+.card .custom-button-card,
+.button-detalle {
     display: inline-block;
     text-align: center;
     background: linear-gradient(135deg, #00FFFF, #00D084);
@@ -126,7 +127,8 @@ a.custom-button:hover {
     transition: all 0.3s ease-in-out;
 }
 
-.card .custom-button-card:hover {
+.card .custom-button-card:hover,
+.button-detalle {
     background: linear-gradient(135deg, #00D084, #00FFFF);
     box-shadow: 4px 4px 7px rgba(0, 0, 0, 0.3);
     transform: translateY(-2px);

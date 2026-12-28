@@ -1,17 +1,59 @@
 {% extends 'base.html' %} {% load formato %} {% block title %}Resumen | SmartTech{% endblock title %} {% block content %}
 <div class="container my-4">
-    <h2>Resumen del pedido: </h2>
-    <p>{{ pedido.nombre }} {{ pedido.apellido }} · {{ pedido.correo }}<br> {{ pedido.direccion }}, {{ pedido.comuna }}, {{ pedido.ciudad }}</p>
+    <div class="card custom-card h-100">
+        <div class="card-body d-flex flex-column">
+            <h2>Resumen del pedido: </h2>
+            <p>{{ pedido.nombre }} {{ pedido.apellido }} · {{ pedido.correo }}<br> {{ pedido.direccion }}, {{ pedido.comuna }}, {{ pedido.ciudad }}</p>
+            <ul class="list-group list-group-flush m-3">
+                {% for item in pedido.items.all %}
+                <li>{{ item.cantidad }} x {{ item.producto.nombre }}: {{ item.subtotal|clp }}</li>
+                {% endfor %}
+            </ul>
+            <p class="card-text mt-auto">Total: {{ pedido.monto_total|clp }}</p>
+            <div class="alert" role="alert">
+                <strong class="d-block mb-2">Datos de prueba para pagar</strong>
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <small>Tarjeta VISA</small>
+                        <div class="fw-bold">4051 8856 0044 6623</div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <small>CVV</small>
+                        <div class="fw-bold">123</div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <small>Fecha</small>
+                        <div class="fw-bold">Una futura</div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <small>RUT</small>
+                        <div class="fw-bold">11.111.111-1</div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <small>Clave</small>
+                        <div class="fw-bold">123</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <form method="post" action="{% url 'pagos:iniciar_webpay' %}" target="_blank">
+                            {% csrf_token %}
+                            <button type="submit" class="custom-button-card my-2 border-0 w-100 h-100">Pagar con Webpay</button>
+                        </form>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <a href="{% url 'carrito:checkout' %}" class="custom-button-card w-100">Corregir datos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <ul>
-        {% for item in pedido.items.all %}
-        <li>{{ item.cantidad }} x {{ item.producto.nombre }}: {{ item.subtotal|clp }}</li>
-        {% endfor %}
+
     </ul>
-    <p class="fw-bold fs-5">Total: {{ pedido.monto_total|clp }}</p>
-    <form method="post" action="{% url 'pagos:iniciar_webpay' %}" class="mb-2">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-outline-light">Pagar con Webpay</button>
-    </form>
-    <a href="{% url 'carrito:checkout' %}" class="btn btn-outline-light">Corregir datos</a>
+
+
 </div>
 {% endblock content %}
