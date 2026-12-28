@@ -29,3 +29,4 @@ class ItemCarrito(models.Model):
     def subtotal(self):
         return self.productos.precio * self.cantidad
 
+

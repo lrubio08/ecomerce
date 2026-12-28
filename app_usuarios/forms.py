@@ -1,6 +1,9 @@
-from django import forms
-from .models import Usuarios
 import re
+
+from django import forms
+
+from .models import Usuarios
+
 
 class UsuariosForm(forms.ModelForm):
     password1 = forms.CharField(widget=forms.PasswordInput(attrs={

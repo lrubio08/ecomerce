@@ -1,0 +1,13 @@
+{% extends 'base.html' %} {% load formato %} {% block title %}Resumen | SmartTech{% endblock title %} {% block content %}
+<div class="container my-4">
+    <h2>Resumen del pedido: </h2>
+    <p>{{ pedido.nombre }} {{ pedido.apellido }} · {{ pedido.correo }}<br> {{ pedido.direccion }}, {{ pedido.comuna }}, {{ pedido.ciudad }}</p>
+    <ul>
+        {% for item in pedido.items.all %}
+        <li>{{ item.cantidad }} x {{ item.producto.nombre }}: {{ item.subtotal|clp }}</li>
+        {% endfor %}
+    </ul>
+    <p class="fw-bold fs-5">Total: {{ pedido.monto_total|clp }}</p>
+    <a href="{% url 'carrito:checkout' %}" class="btn btn-outline-light">Corregir datos</a>
+</div>
+{% endblock content %}

@@ -2,13 +2,13 @@
 
 <link rel="stylesheet" href="{% static 'css/carrito.css' %}"> {% endblock estilos %} {% block content %}
 
-<div class="container">
+<div class="container table-responsive">
     <div class="row">
         <div class="col">
             {% if messages %} {% for message in messages %}
             <p>{{ message }}</p>
             {% endfor %} {% endif %} {% if items %}
-            <table class="table custom-table">
+            <table class="table custom-table align-middle text-nowrap">
                 {% for e in especificaciones %}
                 <tr class="custom-fila">
                     <th class="custom-fila">{{ e.atributo.nombre }}</th>
@@ -53,6 +53,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 my-3">
                 <a href="{% url 'index' %}" class="btn btn-outline-light">Seguir comprando</a>
                 <span class="fw-bold fs-5">Total: {{ carrito.total|clp }}</span>
+                <a href="{% url 'carrito:checkout' %}" class="btn btn-outline-light">Continuar compra</a>
             </div>
             <!-- Cuando hagamos app_pedidos, aquí irá el botón a checkout -->
             {% else %}
