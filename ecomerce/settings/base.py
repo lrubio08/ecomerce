@@ -108,7 +108,6 @@ LANGUAGE_CODE = 'es-cl'
 TIME_ZONE = 'America/Santiago'
 
 
-
 USE_I18N = True
 
 USE_TZ = True
@@ -130,14 +129,18 @@ AUTH_USER_MODEL = 'app_usuarios.Usuarios'
 
 #Configuración de envios de coreos
 
-# Configuración SMTP 
+# Configuración SMTP
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
 EMAIL_HOST = 'smtp.zoho.com'
 EMAIL_PORT = 587
-EMAIL_USE_TLS = False
-EMAIL_USE_SSL = True 
-EMAIL_HOST_USER = 'luisdev@luisrubiodev.tech' 
-EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')  
+
+EMAIL_USE_TLS = True
+EMAIL_USE_SSL = False
+
+EMAIL_HOST_USER = 'luisdev@luisrubiodev.tech'
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
+
 DEFAULT_FROM_EMAIL = 'SmartTech <smarttech@luisrubiodev.tech>'
 
 LOGGING = {

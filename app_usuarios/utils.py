@@ -1,12 +1,8 @@
 import smtplib
-import ssl
-from django.core.mail import EmailMessage
-from django.conf import settings
 from email.mime.text import MIMEText
 
-from email.mime.text import MIMEText
-import smtplib
 from django.conf import settings
+
 
 def enviar_correo(subject, body, recipient_list, is_html=False):
     try:
@@ -31,6 +27,7 @@ def enviar_correo(subject, body, recipient_list, is_html=False):
         print(f"Correo enviado correctamente a {recipient_list}")
     except Exception as e:
         print(f"Error enviando correo: {e}")
+
 
 
 
