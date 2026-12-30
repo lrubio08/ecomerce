@@ -1,0 +1,16 @@
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; color: #222;">
+    <div style="background: #172554; color: #fff; padding: 24px; text-align: center;">
+        <h1 style="margin: 0;">SMARTTECH</h1>
+    </div>
+    <div style="padding: 24px;">
+        <h2>Hola, {{ usuario.first_name }} {{ usuario.last_name }}</h2>
+        <p>Tu cuenta fue creada con el usuario <strong>{{ usuario.username }}</strong>.</p>
+        <p>Ya puedes iniciar sesión para comprar y completar tus datos de envío más rápido.</p>
+        <p style="text-align: center;">
+            <a href="{{ enlace }}" style="background: #2563eb; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Iniciar
+                sesión</a>
+        </p>
+        <p style="font-size: 12px; color: #777;">Recibes este correo porque te registraste en SmartTech, un sitio de demostración.
+        </p>
+    </div>
+</div>
