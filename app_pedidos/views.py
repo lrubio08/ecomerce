@@ -1,16 +1,9 @@
 import logging
-import smtplib
-from email.mime.application import MIMEApplication
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 
 from django.conf import settings
-
-#from django.core.mail import send_mail
 from django.db import transaction
 from django.db.models import F
 from django.shortcuts import get_object_or_404, render
-from django.template.loader import render_to_string
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -20,49 +13,11 @@ from transbank.error.transbank_error import TransbankError
 from transbank.webpay.webpay_plus.transaction import Transaction
 
 from app_carrito.views import obtener_o_crear_carrito
+from app_notificaciones.correos import enviar_correos_compra
 from app_pedidos.models import Pedido
 from app_productos.models import Categoria, Producto
 
 logger = logging.getLogger(__name__)
-
-from io import BytesIO
-
-#from django.core.mail import EmailMultiAlternatives
-from reportlab.lib.styles import getSampleStyleSheet
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table
-
-
-def pesos(valor):
-    return f"${valor:,}".replace(",", ".")
-
-
-def generar_pdf(pedido):
-    archivo = BytesIO()
-    estilos = getSampleStyleSheet()
-    productos = [["Producto", "Cantidad", "Subtotal"]]
-    for item in pedido.items.all():
-        productos.append([item.producto.nombre, item.cantidad, pesos(item.subtotal)])
-    productos.append(["", "Total", pesos(pedido.monto_total)])
-
-    despacho = [
-        ["Recibe", f"{pedido.nombre} {pedido.apellido}"],
-        ["Teléfono", pedido.telefono],
-        ["Dirección", pedido.direccion],
-        ["Comuna", pedido.comuna],
-        ["Ciudad", pedido.ciudad],
-    ]
-
-    SimpleDocTemplate(archivo).build([
-        Paragraph(f"SmartTech: orden de compra {pedido.id}", estilos["Title"]),
-        Table(productos, colWidths=[260, 70, 100]),
-        Spacer(1, 20),
-        Paragraph("Datos de despacho", estilos["Heading2"]),
-        Table(despacho, colWidths=[100, 330]),
-        Spacer(1, 20),
-        Paragraph("Comprobante de demostración. No es una boleta.", estilos["Italic"]),
-    ])
-    return archivo.getvalue()
-
 
 def _webpay_tx():
     ambiente = IntegrationType.LIVE if settings.WEBPAY_ENVIRONMENT == "PRODUCTION" else IntegrationType.TEST
@@ -85,79 +40,6 @@ def iniciar_pago_webpay(request):
     )
     return render(request, "app_pagos/redirigir_webpay.html",
                 {"url": respuesta["url"], "token_ws": respuesta["token"]})
-
-#from django.core.mail import EmailMultiAlternatives, get_connection, send_mail
-def _enviar_smtp(msg, recipients):
-    server = smtplib.SMTP(
-        settings.EMAIL_HOST,
-        settings.EMAIL_PORT,
-        timeout=15
-    )
-
-    try:
-        server.ehlo()
-        server.starttls()
-        server.ehlo()
-
-        server.login(
-            settings.EMAIL_HOST_USER,
-            settings.EMAIL_HOST_PASSWORD
-        )
-
-        server.sendmail(
-            settings.DEFAULT_FROM_EMAIL,
-            recipients,
-            msg.as_string()
-        )
-
-    finally:
-        server.quit()
-
-
-def enviar_correos_compra(request, pedido):
-    enlace = request.build_absolute_uri(
-        reverse("pagos:detalle_orden", args=[pedido.codigo_orden])
-    )
-    try:
-        html = render_to_string(
-            "app_pagos/correo_compra.html",
-            {"pedido": pedido, "enlace": enlace},
-        )
-        pdf = generar_pdf(pedido)
-
-        # 1) Correo al cliente (texto + HTML + PDF)
-        msg_cliente = MIMEMultipart("mixed")
-        msg_cliente["Subject"] = f"Confirmación de tu compra, orden {pedido.id}"
-        msg_cliente["From"] = settings.DEFAULT_FROM_EMAIL
-        msg_cliente["To"] = pedido.correo
-
-        parte_alt = MIMEMultipart("alternative")
-        parte_alt.attach(
-            MIMEText(f"Recibimos tu pago. Revisa tu orden en: {enlace}", "plain", "utf-8")
-        )
-        parte_alt.attach(MIMEText(html, "html", "utf-8"))
-        msg_cliente.attach(parte_alt)
-
-        adjunto = MIMEApplication(pdf, _subtype="pdf")
-        adjunto.add_header("Content-Disposition", "attachment", filename=f"orden_{pedido.id}.pdf")
-        msg_cliente.attach(adjunto)
-
-        _enviar_smtp(msg_cliente, [pedido.correo])
-
-        # 2) Correo al administrador
-        msg_admin = MIMEText(
-            f"Cliente: {pedido.correo}. Total: {pesos(pedido.monto_total)}",
-            "plain",
-            "utf-8",
-        )
-        msg_admin["Subject"] = f"Nueva venta, orden {pedido.id}"
-        msg_admin["From"] = settings.DEFAULT_FROM_EMAIL
-        msg_admin["To"] = settings.EMAIL_HOST_USER
-
-        _enviar_smtp(msg_admin, [settings.EMAIL_HOST_USER])
-    except Exception:
-        logger.exception("No se pudo enviar el correo del pedido %s", pedido.id)
-
 
 @csrf_exempt
 def retorno_webpay(request):
