@@ -113,3 +113,33 @@ def enviar_correos_compra(request, pedido):
         _enviar_smtp(msg_admin, [settings.EMAIL_HOST_USER])
     except Exception:
         logger.exception("No se pudo enviar el correo del pedido %s", pedido.id)
+
+def enviar_correo_recuperacion(usuario, enlace):
+    try:
+        html = render_to_string("app_notificaciones/correo_recuperacion.html",
+                                {"usuario": usuario, "enlace": enlace})
+        mensaje = MIMEMultipart("alternative")
+        mensaje["Subject"] = "Recupera tu contraseña"
+        mensaje["From"] = settings.DEFAULT_FROM_EMAIL
+        mensaje["To"] = usuario.email
+        mensaje.attach(MIMEText(f"Crea una nueva contraseña en: {enlace}", "plain", "utf-8"))
+        mensaje.attach(MIMEText(html, "html", "utf-8"))
+        _enviar_smtp(mensaje, [usuario.email])
+    except Exception:
+        logger.exception("No se pudo enviar la recuperación al usuario %s", usuario.pk)
+        
+
+def enviar_correo_bienvenida(request, usuario):
+    enlace = request.build_absolute_uri(reverse("login"))
+    try:
+        html = render_to_string("app_notificaciones/correo_bienvenida.html",
+                                {"usuario": usuario, "enlace": enlace})
+        mensaje = MIMEMultipart("alternative")
+        mensaje["Subject"] = f"Tu cuenta en SmartTech está lista, {usuario.first_name}"
+        mensaje["From"] = settings.DEFAULT_FROM_EMAIL
+        mensaje["To"] = usuario.email
+        mensaje.attach(MIMEText(f"Tu cuenta fue creada. Inicia sesión en: {enlace}", "plain", "utf-8"))
+        mensaje.attach(MIMEText(html, "html", "utf-8"))
+        _enviar_smtp(mensaje, [usuario.email])
+    except Exception:
+        logger.exception("No se pudo enviar la bienvenida al usuario %s", usuario.pk)
