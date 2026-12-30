@@ -72,7 +72,8 @@ def _enviar_smtp(msg, recipients):
 
 def enviar_correos_compra(request, pedido):
     enlace = request.build_absolute_uri(
-        reverse("pagos:detalle_orden", args=[pedido.codigo_orden])
+        reverse("pedidos:detalle_orden", args=[pedido.codigo_orden])
+        
     )
     try:
         html = render_to_string(
