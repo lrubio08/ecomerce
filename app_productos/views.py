@@ -161,4 +161,8 @@ def ofertas(request):
         descuento_porcentaje__gt=0,
         stock__gt=0,
     ).select_related("categoria")
-    return render(request, "app_productos/ofertas.html", {"productos": productos})
+    contexto = {
+        "productos": productos,
+        "categorias": Categoria.objects.all(),
+    }
+    return render(request, "app_productos/ofertas.html", contexto)
