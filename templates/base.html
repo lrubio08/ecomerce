@@ -5,6 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartTech: tu tienda online de tecnología, computadores, componentes y accesorios. Descubre productos para gaming, trabajo y entretenimiento.">
+    <meta property="og:description" content="SmartTech: tu tienda online de tecnología, computadores, componentes y accesorios. Descubre productos para gaming, trabajo y entretenimiento.">
     <title>
         {% block title %} ecomerce {% endblock title %}
     </title>
@@ -33,7 +35,7 @@
                         <li class="nav-item"><a class="nav-link text-light" href="{% url 'index' %}">Home</a></li>
                         <li class="nav-item"><a class="nav-link text-light" href="{% url 'index' %}#destacados">Productos destacados</a></li>
                         <li class="nav-item"><a class="nav-link text-light" href="{% url 'index' %}#oferta">Ofertas</a></li>
-                        <li class="nav-item"><a class="nav-link text-light" href="#beneficio">Beneficios</a></li>
+                        <li class="nav-item"><a class="nav-link text-light" href="{% url 'index' %}#beneficio">Beneficios</a></li>
                     </ul>
                     <form class="d-flex ms-auto">
                         {% if user.is_authenticated %}
@@ -78,10 +80,10 @@
         <div class="container">
             <div class="row custom-text-nav-footer ">
                 <div class="list-group footer-column col-12 col-lg-4 ml-2">
-                    <h3 class=" mt-2">A cerca de SmartTech</h3>
+                    <h3 class=" mt-2">Acerca de SmartTech</h3>
                     <div class="section-divider"></div>
                     <p class="">
-                        SmarTech es tu lugar para lo último en tecnología. Encuentra lo mejor en gadgets y productos innovadores.
+                        SmartTech es tu lugar para lo último en tecnología. Encuentra lo mejor en gadgets y productos innovadores.
                     </p>
                 </div>
                 <div class="list-group footer-column col-12 col-lg-4 ">

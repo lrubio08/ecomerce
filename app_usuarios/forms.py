@@ -15,12 +15,12 @@ class UsuariosForm(forms.ModelForm):
 
     class Meta:
         model = Usuarios
-        fields = [
+        fields = [  # noqa: RUF012
             'first_name', 'last_name', 'email', 'username',
             'telefono', 'direccion', 'rut', 'comuna', 'ciudad',
             'fecha_nacimiento', 'genero'
         ]
-        widgets = {
+        widgets = {  # noqa: RUF012
             'first_name': forms.TextInput(attrs={'class': 'form-control form-input', 'placeholder': 'Ingrese su nombre'}),
             'last_name': forms.TextInput(attrs={'class': 'form-control form-input', 'placeholder': 'Ingrese su apellido'}),
             'email': forms.EmailInput(attrs={'class': 'form-control form-input', 'placeholder': 'ejemplo@ejemplo.com'}),
@@ -36,7 +36,6 @@ class UsuariosForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Excluye campos innecesarios en la edición
         if 'instance' in kwargs:
             self.fields.pop('password1', None)
             self.fields.pop('password2', None)

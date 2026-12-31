@@ -81,8 +81,6 @@ def enviar_correos_compra(request, pedido):
             {"pedido": pedido, "enlace": enlace},
         )
         pdf = generar_pdf(pedido)
-
-        # 1) Correo al cliente (texto + HTML + PDF)
         msg_cliente = MIMEMultipart("mixed")
         msg_cliente["Subject"] = f"Confirmación de tu compra, orden {pedido.id}"
         msg_cliente["From"] = settings.DEFAULT_FROM_EMAIL
@@ -100,8 +98,6 @@ def enviar_correos_compra(request, pedido):
         msg_cliente.attach(adjunto)
 
         _enviar_smtp(msg_cliente, [pedido.correo])
-
-        # 2) Correo al administrador
         msg_admin = MIMEText(
             f"Cliente: {pedido.correo}. Total: {pesos(pedido.monto_total)}",
             "plain",

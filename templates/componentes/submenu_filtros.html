@@ -20,8 +20,8 @@
                                     <input type="checkbox" name="filtro_{{ nombre }}" value="{{ valor }}">
                                     {{ valor }}{% if f.unidad %} {{ f.unidad }}{% endif %}
                                     </label> {% endfor %} {% endif %} {% endfor %}
-                            <button type="submit" class="btn btn-outline-light w-100 mt-3">Aplicar filtros</button>
-                            <a href="{% url 'productos_por_categoria' slug=categoria.slug %}" class="btn btn-outline-light w-100 mt-2">Limpiar filtros</a>
+                            <button type="submit" class="btn button-detalle w-100 mt-3">Aplicar filtros</button>
+                            <a href="{% url 'productos_por_categoria' slug=categoria.slug %}" class="btn button-detalle w-100 mt-2">Limpiar filtros</a>
                         </form>
 
                         {% endfor %}

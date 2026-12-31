@@ -1,4 +1,5 @@
-{% extends 'base.html' %} {% load formato %} {% block title %}Datos de compra | SmartTech{% endblock title %} {% block content %}
+{% extends 'base.html' %} {% load formato %} {% load static %} {% block title %}Datos de compra | SmartTech{% endblock title %} {% block estilos %} {{ block.super }}
+<link rel="stylesheet" href="{% static 'css/productos.css' %}"> {% endblock estilos %} {% block content %}
 <div class="container my-4">
     <h2>Datos de compra</h2>
     <div class="alert d-flex align-items-center gap-2" role="alert">
@@ -27,11 +28,16 @@
                 </label>
             </div>
         </div>
-        <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <a href="{% url 'carrito:ver_carrito' %}" class="btn btn-outline-light">Volver al carrito</a>
-            <span class="fw-bold fs-5">Total: {{ carrito.total|clp }}</span>
-            <button type="submit" class="btn btn-outline-light">Continuar</button>
+        <div class="row">
+            <div class="col-12 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <a href="{% url 'carrito:ver_carrito' %}" class="btn button-detalle w-100 w-md-auto">Volver al carrito</a>
+
+                <span class="fw-bold fs-5 text-nowrap">Total: {{ carrito.total|clp }}</span>
+
+                <button type="submit" class="btn button-detalle w-100 w-md-auto">Continuar</button>
+            </div>
         </div>
+
     </form>
 </div>
 {% endblock content %}

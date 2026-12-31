@@ -1,4 +1,4 @@
-{% extends '../base.html' %} {% load formato %} {% load static %} {% block title %} Buscar: {{ q }} | SmartTech {% endblock title %} {% block estilos %}
+{% extends '../base.html' %} {% load formato %} {% load static %} {% block title %} Busqueda | SmartTech {% endblock title %} {% block estilos %}
 <link rel="stylesheet" href="{% static 'css/productos.css' %}"> {% endblock estilos %} {% block content %}
 
 <div class="container my-4">
@@ -9,19 +9,21 @@
             <div class="card custom-card h-100">
                 {% if p.imagen %}
                 <img src="{{ p.imagen.url }}" class="card-img-top" alt="{{ p.nombre }}"> {% endif %}
+
                 <div class="card-body d-flex flex-column">
                     <h5>{{ p.nombre }}</h5>
                     <p class="fw-bold mt-auto">{{ p.precio|clp }}</p>
-                    <a href="/productos/detalle_productos/{{ p.id }}/" class="custom-button-card">Ver más detalles</a> {% if producto.stock > 0 %}
-                    <p>Stock disponible: {{ producto.stock }}</p>
-                    <form method="post" action="{% url 'carrito:agregar' producto.id %}">
+                    <a href="/productos/detalle_productos/{{ p.id }}/" class="custom-button-card">Ver más detalles</a> {% if p.stock > 0 %}
+                    <p>Stock disponible: {{ p.stock }}</p>
+                    <form method="post" action="{% url 'carrito:agregar' p.id %}">
                         {% csrf_token %}
                         <input type="hidden" name="cantidad" value="1">
-                        <button type="submit" class="btn btn-outline-light w-100">Agregar al carrito</button>
+                        <button type="submit" class="btn button-detalle w-100">Agregar al carrito</button>
                     </form>
                     {% else %}
                     <p>Sin stock</p>
                     {% endif %}
+
                 </div>
             </div>
         </div>
