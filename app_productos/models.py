@@ -1,3 +1,6 @@
+from decimal import ROUND_HALF_UP, Decimal
+
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.text import slugify
 
@@ -38,17 +41,50 @@ class CategoriaAtributo(models.Model):
 
 class Producto(models.Model):
     nombre = models.CharField(max_length=100)
-    tipo = models.CharField(max_length=50, choices=[('smartphone', 'Smartphone'), ('notebook', 'Notebook'), ('tablet', 'Tablet'), ('televisores', 'Televisores'), ('pc_escritorio', 'PC Escritorio')])
+    tipo = models.CharField(
+        max_length=50,
+        choices=[
+            ("smartphone", "Smartphone"),
+            ("notebook", "Notebook"),
+            ("tablet", "Tablet"),
+            ("televisores", "Televisores"),
+            ("pc_escritorio", "PC Escritorio"),
+        ],
+    )
     descripcion = models.TextField()
     precio = models.DecimalField(max_digits=10, decimal_places=0)
     categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE)
     marca = models.CharField(max_length=50)
     modelo = models.CharField(max_length=50)
     stock = models.PositiveIntegerField()
-    imagen = models.ImageField(upload_to='productos/')
+    imagen = models.ImageField(upload_to="productos/")
+    en_oferta = models.BooleanField(default=False)
+    descuento_porcentaje = models.PositiveSmallIntegerField(
+        default=0,
+        validators=[MinValueValidator(0), MaxValueValidator(90)],
+    )
     destacado = models.BooleanField(default=False)
+
     def __str__(self):
         return self.nombre
+
+    @property
+    def tiene_oferta(self):
+        return self.en_oferta and self.descuento_porcentaje > 0
+
+    @property
+    def precio_final(self):
+        if not self.tiene_oferta:
+            return self.precio
+        factor = (Decimal(100) - Decimal(self.descuento_porcentaje)) / Decimal(100)
+        return (self.precio * factor).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+
+    def save(self, *args, **kwargs):
+        if not self.en_oferta:
+            self.descuento_porcentaje = 0
+        super().save(*args, **kwargs)
+
+
 
 class ValorAtributo(models.Model):
     producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name='atributos')

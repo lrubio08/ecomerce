@@ -19,7 +19,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from .views_global import index
+from .views_global import index, info
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -27,5 +27,7 @@ urlpatterns = [
     path('usuarios/', include('app_usuarios.urls')),
     path('productos/', include('app_productos.urls')),
     path("carrito/", include("app_carrito.urls")),
-    path("pagos/", include(("app_pedidos.urls", "app_pedidos"), namespace="pagos")),
+    path("pagos/", include("app_pagos.urls", namespace="pagos")),
+    path("pedidos/", include("app_pedidos.urls", namespace="pedidos")),
+    path("info/<slug:pagina>/", info, name="info"),
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

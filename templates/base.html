@@ -88,11 +88,11 @@
                     <h3 class=" mt-2">Enlaces</h3>
                     <div class="section-divider"></div>
                     <ul class=" navbar-nav">
-                        <li class="nav-item "><a class="nav-link " href="# ">Preguntas frecuentes (FAQ)</a></li>
-                        <li class="nav-item "><a class="nav-link " href="# ">Terminos y condiciones</a></li>
-                        <li class="nav-item "><a class="nav-link " href="# ">Politica de privacidad </a></li>
-                        <li class="nav-item "><a class="nav-link " href="# ">Devoluciones y reembolsos</a></li>
-                        <li class="nav-item "><a class="nav-link " href="# ">Envíos</a></li>
+                        <li class="nav-item "><a class="nav-link " href=" {% url 'info' 'preguntas-frecuentes' %} ">Preguntas frecuentes (FAQ)</a></li>
+                        <li class="nav-item "><a class="nav-link " href="{% url 'info' 'terminos' %}">Terminos y condiciones</a></li>
+                        <li class="nav-item "><a class="nav-link " href="{% url 'info' 'privacidad' %}">Politica de privacidad </a></li>
+                        <li class="nav-item "><a class="nav-link " href="{% url 'info' 'devoluciones' %}">Devoluciones y reembolsos</a></li>
+                        <li class="nav-item "><a class="nav-link " href="{% url 'info' 'envios' %}">Envíos</a></li>
                     </ul>
                 </div>
                 <div class="list-group footer-column col-12 col-lg-4 ">
@@ -101,7 +101,6 @@
                     <ul class="navbar-nav ">
                         <li class="nav-item ">Tarjetas de debito</li>
                         <li class="nav-item ">Tarjetas de credito</li>
-                        <li class="nav-item ">Transferencias</li>
                     </ul>
                 </div>
             </div>

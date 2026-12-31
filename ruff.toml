@@ -1,2 +1,2 @@
-[lint]
-ignore = ["RUF012"]
+[tool.ruff.lint]
+extend-ignore = ["RUF012", "RUF032"]

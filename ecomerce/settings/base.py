@@ -39,7 +39,6 @@ INSTALLED_APPS = [
 
     # Mis apps
     'app_carrito',
-    'app_inventario',
     'app_notificaciones',
     'app_pagos',
     'app_pedidos',

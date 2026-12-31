@@ -8,8 +8,11 @@ from django.urls import reverse
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 
+from app_notificaciones.correos import (
+    enviar_correo_bienvenida,
+    enviar_correo_recuperacion,
+)
 from app_usuarios.models import Usuarios
-from app_usuarios.utils import enviar_correo
 
 from .forms import RecuperarPasswordForm, UsuariosForm
 
@@ -21,21 +24,7 @@ def registro(request):
             usuario = form.save(commit=False)
             usuario.set_password(form.cleaned_data['password1'])
             usuario.save()
-
-            # Usar la función enviar_correo
-            login_url = request.build_absolute_uri(reverse('login'))
-            subject = 'Bienvenido a nuestra plataforma'
-            body = f"""
-                <html>
-                <body>
-                <p> Hola <strong>{usuario.first_name} {usuario.last_name}</strong>,</p>
-                <p>Gracias por registrarte. Puedes iniciar sesión aquí:</p>
-                <p><a href="{login_url}" style="color: #007BFF; text-decoration: none;">Iniciar sesión</a></p>
-                </body>
-                </html>
-            """
-            enviar_correo(subject, body, [usuario.email], is_html=True)
-
+            enviar_correo_bienvenida(request, usuario)
             return redirect(f"{reverse('registro')}?registro_exitoso=1")
     else:
         form = UsuariosForm()
@@ -61,9 +50,9 @@ def correo_recuperacion_password(request):
     if request.method == 'POST':
         form = RecuperarPasswordForm(request.POST)
         if form.is_valid():
-            email = form.cleaned_data['email']
+            email = form.cleaned_data["email"].strip()
             try:
-                usuario = Usuarios.objects.get(email=email)
+                usuario = Usuarios.objects.filter(email__iexact=email).order_by("-id").first()
             except Usuarios.DoesNotExist:
                 form.add_error('email', 'Este correo no está registrado.')
                 return render(request, 'app_usuarios/correo_recuperacion_password.html', {'form': form})
@@ -74,25 +63,11 @@ def correo_recuperacion_password(request):
             link = request.build_absolute_uri(
                 reverse('recuperar_password', kwargs={'uidb64': uid, 'token': token})
             )
-
-            # Enviar correo
-            subject = 'Recupera tu contraseña'
-            body = f"""
-                <html>
-                <body>
-                <p>Hola <strong>{usuario.first_name} {usuario.last_name}</strong>,</p>
-                <p>Haz clic en el siguiente enlace para establecer una nueva contraseña:</p>
-                <p><a href="{link}" style="color: #007BFF; text-decoration: none;">Recuperar contraseña</a></p>
-                </body>
-                </html>
-            """
-            enviar_correo(subject, body, [usuario.email], is_html=True)
-
+            enviar_correo_recuperacion(usuario, link)
             return redirect(f"{reverse('correo_recuperacion_password')}?correo_recuperacion_exitosa=1")
     else:
         form = RecuperarPasswordForm()
     return render(request, 'app_usuarios/correo_recuperacion_password.html', {'form': form})
-
 
 def recuperar_password(request, uidb64, token):
     try:
