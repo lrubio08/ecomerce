@@ -2,7 +2,9 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth import logout as django_logout
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.tokens import default_token_generator
+from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.encoding import force_bytes
@@ -69,6 +71,7 @@ def correo_recuperacion_password(request):
         form = RecuperarPasswordForm()
     return render(request, 'app_usuarios/correo_recuperacion_password.html', {'form': form})
 
+
 def recuperar_password(request, uidb64, token):
     try:
         uid = urlsafe_base64_decode(uidb64).decode()
@@ -76,17 +79,37 @@ def recuperar_password(request, uidb64, token):
     except (TypeError, ValueError, OverflowError, Usuarios.DoesNotExist):
         usuario = None
 
-    if usuario is not None and default_token_generator.check_token(usuario, token):
-        if request.method == 'POST':
-            nueva_password = request.POST.get('password')
-            usuario.set_password(nueva_password)
-            usuario.save()
-            return redirect('login')
-        return render(request, 'app_usuarios/recuperar_password.html', {'usuario': usuario})
-    else:
+    if usuario is None or not default_token_generator.check_token(usuario, token):
         return render(request, 'app_usuarios/correo_recuperacion_password.html', {
+            'form': RecuperarPasswordForm(),
             'error': 'El enlace ha expirado o es inválido. Por favor solicita uno nuevo.'
         })
+
+    errores = []
+    if request.method == 'POST':
+        nueva = request.POST.get('password1', '')
+        if nueva != request.POST.get('password2', ''):
+            errores.append('Las contraseñas no coinciden.')
+        if not any(c.isupper() for c in nueva):
+            errores.append('Falta una letra mayúscula.')
+        if not any(c.isdigit() for c in nueva):
+            errores.append('Falta un número.')
+        if all(c.isalnum() for c in nueva):
+            errores.append('Falta un carácter especial.')
+        try:
+            validate_password(nueva, usuario)
+        except ValidationError as e:
+            errores.extend(e.messages)
+
+        if not errores:
+            usuario.set_password(nueva)
+            usuario.save()
+            return redirect('login')
+
+    return render(request, 'app_usuarios/recuperar_password.html', {
+        'usuario': usuario,
+        'errores': errores,
+    })
 
 
 @login_required

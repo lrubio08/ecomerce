@@ -3,13 +3,11 @@ document.addEventListener("DOMContentLoaded", function() {
     const pass2 = document.getElementById("pass2");
     const checkbox = document.getElementById("showPasswordCheckbox");
 
+    if (!checkbox) return;
+
     checkbox.addEventListener("change", function() {
-        if (checkbox.checked) {
-            pass1.type = "text";
-            pass2.type = "text";
-        } else {
-            pass1.type = "password";
-            pass2.type = "password";
-        }
+        const tipo = checkbox.checked ? "text" : "password";
+        if (pass1) pass1.type = tipo;
+        if (pass2) pass2.type = tipo;
     });
 });
