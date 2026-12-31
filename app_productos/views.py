@@ -153,3 +153,12 @@ def buscar_productos(request):
         'categorias': Categoria.objects.all(),
         'tipo_submenu': 'categorias',
     })
+
+# views.py
+def ofertas(request):
+    productos = Producto.objects.filter(
+        en_oferta=True,
+        descuento_porcentaje__gt=0,
+        stock__gt=0,
+    ).select_related("categoria")
+    return render(request, "app_productos/ofertas.html", {"productos": productos})

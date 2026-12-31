@@ -188,3 +188,8 @@ footer {
     font-size: 14px;
     transition: all 0.3s ease-in-out;
 }
+
+input[type="checkbox"].form-check-input {
+    border: 1px solid #ffffff !important;
+    box-shadow: none !important;
+}

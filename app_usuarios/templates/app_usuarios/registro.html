@@ -64,6 +64,22 @@
                     </div>
                 </div>
                 <button type="submit " class=" custom-button w-100 mb-3 ">Registrarse</button>
+                <div class="col-12 mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="terminos" required>
+                        <label class="form-check-label" for="terminos">
+                            Acepto los <a href="{% url 'info' 'terminos' %}" target="_blank" class="link-light">términos y
+                                condiciones</a>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="privacidad" required>
+                        <label class="form-check-label" for="privacidad">
+                            Acepto la <a href="{% url 'info' 'privacidad' %}" target="_blank" class="link-light">política de
+                                privacidad</a>
+                        </label>
+                    </div>
+                </div>
                 <div class="row d-flex align-content-center">
                     <div class="col-12 col-lg-6 text-start">
                         <p class="text-center me-2">¿Ya tienes una cuenta? <a href=" {% url 'login' %} " class="text-link ">Inicia Sesión</a></p>

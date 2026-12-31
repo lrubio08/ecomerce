@@ -1,5 +1,5 @@
-{% extends 'base.html' %} {% block title %} SmartTech| Home {% endblock title %} {% load static %}
-<link rel="stylesheet" href="{% static 'css/styles.css' %}"> {% load humanize %} {% block content %}
+{% extends 'base.html' %} {% block title %} SmartTech | Home {% endblock title %} {% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}"> {% load formato %} {% block content %}
 
 <div class="container">
     <main>
@@ -13,13 +13,10 @@
                 </div>
             </div>
 
-            <div class="container ">
-                <div class="row d-flex align-items-center align-content-center">
-                    <div class="col-12 col-lg-6">
-                        <a class="custom-button mt-3" href=" # ">Explorar Productos</a>
-                    </div>
-                    <div class="col-12 col-lg-6 ">
-                        <a class="custom-button mt-3" href="# ">Ofertas Destacadas</a>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-sm-8 col-md-6 col-lg-4 text-center">
+                        <a class="btn custom-button w-100 mt-3 py-2" href="#categorias">Explorar Productos</a>
                     </div>
                 </div>
             </div>
@@ -85,7 +82,7 @@
                         <img class="card-img-top" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}"> {% endif %}
                         <div class="card-body d-flex flex-column">
                             <h5 class="card-title">{{ producto.nombre }}</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">${{ producto.precio|intcomma }}</h6>
+                            <h6 class="card-subtitle mb-2 ">{{ producto.precio|clp }}</h6>
                             <ul class="list-group list-group-flush my-3">
                                 {% for valor in producto.atributos.all|slice:":4" %}
                                 <li class="list-group-item custom-list">{{ valor.atributo.nombre }}: {{ valor.valor }} {{ valor.atributo.unidad }}</li>
@@ -98,7 +95,7 @@
                             <form method="post" action="{% url 'carrito:agregar' producto.id %}">
                                 {% csrf_token %}
                                 <input type="hidden" name="cantidad" value="1">
-                                <button type="submit" class="custom-button-card w-100">Agregar al carrito</button>
+                                <button type="submit" class="custom-button-card border-0">Agregar al carrito</button>
                             </form>
                             {% else %}
                             <p>Sin stock</p>
@@ -116,7 +113,7 @@
             <h3 class="mt-3 ">¡Ofertas que no te puedes perder!</h3>
             <div class="alert  mt-3 d-flex align-items-center ms-auto">
                 ¡Hasta 30% de descuento en Smartphones, computadores y muchas más!
-                <a href="#" class="custom-button-ofertas ms-auto">¡Ver ofertas!</a>
+                <a href="{% url 'ofertas' %}" class="custom-button-ofertas ms-auto">¡Ver ofertas!</a>
             </div>
         </section>
         <div class="section-divider"></div>
