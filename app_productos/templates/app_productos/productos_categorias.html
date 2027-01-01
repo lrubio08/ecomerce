@@ -25,10 +25,11 @@
         {% for producto in productos %}
         <div class="col-md-6">
             <div class="card custom-card h-100">
-                <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}">
-                <div class="card-body">
-                    <h5 class="card-title">{{ producto.nombre }}</h5>
-                    <p class="card-text">${{ producto.precio|clp }}</p>
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" class="card-img-top " alt="{{ producto.nombre }}"> {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title mt-auto">{{ producto.nombre }}</h5>
+                    <p class="card-text">{{ producto.precio|clp }}</p>
                     <a href="{% url 'detalle_productos' producto.pk %}" class="custom-button-card  mt-2">Ver Mas detalles </a> {% if producto.stock > 0 %}
                     <p>Stock disponible: {{ producto.stock }}</p>
                     <form method="post" action="{% url 'carrito:agregar' producto.id %}">
