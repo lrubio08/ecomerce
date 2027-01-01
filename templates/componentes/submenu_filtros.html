@@ -11,25 +11,20 @@
                 </div>
                 <div class="offcanvas-body">
                     <div class="filtro-bloque">
-                        {% for filtro in filtros %}
                         <form method="get">
                             {% for nombre, f in filtros_dinamicos.items %} {% if f.tipo == 'lista' %}
                             <h5>{{ nombre }}</h5>
                             {% for valor in f.valores %}
                             <label class="d-block">
-                                    <input type="checkbox" name="filtro_{{ nombre }}" value="{{ valor }}">
-                                    {{ valor }}{% if f.unidad %} {{ f.unidad }}{% endif %}
-                                    </label> {% endfor %} {% endif %} {% endfor %}
+                                <input type="checkbox" name="filtro_{{ nombre }}" value="{{ valor }}">
+                                {{ valor }}{% if f.unidad %} {{ f.unidad }}{% endif %}
+                            </label> {% endfor %} {% endif %} {% endfor %}
                             <button type="submit" class="btn button-detalle w-100 mt-3">Aplicar filtros</button>
                             <a href="{% url 'productos_por_categoria' slug=categoria.slug %}" class="btn button-detalle w-100 mt-2">Limpiar filtros</a>
                         </form>
-
-                        {% endfor %}
-
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
