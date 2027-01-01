@@ -66,7 +66,8 @@ def generar_filtros_dinamicos(categoria, productos):
             else:
                 filtros[atributo.nombre] = {
                     'tipo': 'lista',
-                    'valores': list(valores)
+                    'valores': list(valores),
+                    'unidad': atributo.unidad,
                 }
 
     precios = productos.values_list('precio', flat=True)
