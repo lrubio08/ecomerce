@@ -10,7 +10,20 @@
         <div class="col-md-6">
             <h1 class="m-6">{{ producto.nombre }}</h1>
             <p>{{ producto.marca }} · {{ producto.modelo }}</p>
-            <h2>{{ producto.precio|clp }}</h2>
+            {% if producto.en_oferta %}
+            <span class="fw-bold">Descuento: -{{ producto.descuento_porcentaje }}%</span>
+            <p class="text-decoration-line-through mb-0">
+                {{ producto.precio|clp }}
+            </p>
+            <p class="fw-bold fs-5">
+                {{ producto.precio_final|clp }}
+            </p>
+            {% else %}
+            <p class="fw-bold fs-5">
+                {{ producto.precio|clp }}
+            </p>
+            {% endif %}
+            <!--<h2>{{ producto.precio|clp }}</h2>-->
 
             {% if producto.stock > 0 %}
             <p>Stock disponible: {{ producto.stock }}</p>

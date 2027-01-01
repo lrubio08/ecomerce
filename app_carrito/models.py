@@ -27,6 +27,11 @@ class ItemCarrito(models.Model):
 
     @property
     def subtotal(self):
-        return self.productos.precio * self.cantidad
+        if self.productos.en_oferta:
+            precio = self.productos.precio_final
+        else:
+            precio = self.productos.precio
+
+        return precio * self.cantidad
 
 

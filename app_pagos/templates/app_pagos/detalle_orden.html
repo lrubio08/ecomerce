@@ -9,7 +9,7 @@
                         Código de compra : {{ pedido.codigo_orden|slice:":8" }}
                     </p>
                     <p class=" mb-0">
-                        Feha y ahora de compra: {% localtime on %} {{ pedido.creado_en|date:"d/m/Y H:i" }} {% endlocaltime %}
+                        Fecha y ahora de compra: {% localtime on %} {{ pedido.creado_en|date:"d/m/Y H:i" }} {% endlocaltime %}
                     </p>
                 </div>
                 <span class="badge bg-success fs-6">{{ pedido.get_estado_display }}</span>

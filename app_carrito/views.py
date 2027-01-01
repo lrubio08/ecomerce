@@ -122,10 +122,12 @@ def checkout(request):
             pedido.items.all().delete()
             for item in items:
                 ItemPedido.objects.create(
-                    pedido=pedido, producto=item.productos,
-                    cantidad=item.cantidad, precio=int(item.productos.precio),
+                    pedido=pedido,
+                    producto=item.productos,
+                    cantidad=item.cantidad,
+                    precio=int(item.productos.precio_final if item.productos.en_oferta else item.productos.precio),
                 )
-        request.session["pedido_id"] = pedido.pk
+                request.session["pedido_id"] = pedido.pk
         return redirect("carrito:resumen")
 
     return render(request, "app_carrito/checkout.html", {

@@ -5,11 +5,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SmartTech: tu tienda online de tecnología, computadores, componentes y accesorios. Descubre productos para gaming, trabajo y entretenimiento.">
+    <meta name="description" content="SmartTech: Tu tienda online de tecnología, computadores, componentes y accesorios. Descubre productos para gaming, trabajo y entretenimiento.">
     <meta property="og:description" content="SmartTech: tu tienda online de tecnología, computadores, componentes y accesorios. Descubre productos para gaming, trabajo y entretenimiento.">
     <title>
-        {% block title %} ecomerce {% endblock title %}
+        {% block title %} e-commerce {% endblock title %}
     </title>
+    <link rel="icon" type="image/png" href="{% static 'img/logo_expl.png' %}">
     <!--Estilos personalizados-->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 
@@ -91,8 +92,8 @@
                     <div class="section-divider"></div>
                     <ul class=" navbar-nav">
                         <li class="nav-item "><a class="nav-link " href=" {% url 'info' 'preguntas-frecuentes' %} ">Preguntas frecuentes (FAQ)</a></li>
-                        <li class="nav-item "><a class="nav-link " href="{% url 'info' 'terminos' %}">Terminos y condiciones</a></li>
-                        <li class="nav-item "><a class="nav-link " href="{% url 'info' 'privacidad' %}">Politica de privacidad </a></li>
+                        <li class="nav-item "><a class="nav-link " href="{% url 'info' 'terminos' %}">Términos y condiciones</a></li>
+                        <li class="nav-item "><a class="nav-link " href="{% url 'info' 'privacidad' %}">Política de privacidad </a></li>
                         <li class="nav-item "><a class="nav-link " href="{% url 'info' 'devoluciones' %}">Devoluciones y reembolsos</a></li>
                         <li class="nav-item "><a class="nav-link " href="{% url 'info' 'envios' %}">Envíos</a></li>
                     </ul>
@@ -101,14 +102,14 @@
                     <h3 class=" mt-2 ">Medios de pago </h3>
                     <div class="section-divider"></div>
                     <ul class="navbar-nav ">
-                        <li class="nav-item ">Tarjetas de debito</li>
-                        <li class="nav-item ">Tarjetas de credito</li>
+                        <li class="nav-item ">Tarjetas de débito</li>
+                        <li class="nav-item ">Tarjetas de crédito</li>
                     </ul>
                 </div>
             </div>
             <div class="section-divider "></div>
             <div class="row d-flex align-items-center justify-content-center ">
-                <p class="text-light text-center ">SmartTech &copy; 2026</p>
+                <p class="text-light text-center ">SmartTech &copy; 2027</p>
                 <p class="text-center ">
                     Sitio web desarrollado con ❤ por
                     <a href="https://luisrubiodev.tech " class="nav-link ">
@@ -130,25 +131,7 @@
     <!--Scripts boostrap-->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js " integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz " crossorigin="anonymous " defer></script>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('Bootstrap cargado:', typeof bootstrap);
-            console.log('Offcanvas disponible:', typeof bootstrap.Offcanvas);
 
-            const element = document.getElementById('filtrosOffcanvas');
-            console.log('Elemento encontrado:', element);
-
-            if (element && bootstrap.Offcanvas) {
-                console.log('Intentando crear Offcanvas...');
-                try {
-                    const offcanvas = new bootstrap.Offcanvas(element);
-                    console.log('Offcanvas creado exitosamente');
-                } catch (error) {
-                    console.error('Error al crear Offcanvas:', error);
-                }
-            }
-        });
-    </script>
     {% endblock scripts %}
 
 

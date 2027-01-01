@@ -1,4 +1,4 @@
-{% extends '../base.html' %} {% load formato %} {% load static %} {% block title %} Buscar: {{q}} | SmartTech {% endblock title %} {% block estilos %} {{ block.super }}
+{% extends '../base.html' %} {% load formato %} {% load static %} {% block title %} Tu carrito | SmartTech {% endblock title %} {% block estilos %} {{ block.super }}
 
 <link rel="stylesheet" href="{% static 'css/carrito.css' %}">
 <link rel="stylesheet" href="{% static 'css/productos.css' %}"> {% endblock estilos %} {% block content %}
@@ -31,7 +31,21 @@
                     {% for item in items %}
                     <tr>
                         <td class="custom-fila">{{ item.productos.nombre }}</td>
-                        <td class="custom-fila">{{ item.productos.precio|clp }}</td>
+                        <td class="custom-fila">
+                            {% if item.productos.en_oferta %}
+                            <span class="fw-bold">Descuento: -{{ item.productos.descuento_porcentaje }}%</span>
+                            <p class="text-decoration-line-through mb-0">
+                                {{ item.productos.precio|clp }}
+                            </p>
+                            <p class="fw-bold fs-5">
+                                {{ item.productos.precio_final|clp }}
+                            </p>
+                            {% else %}
+                            <p class="fw-bold fs-5">
+                                {{ item.productos.precio|clp }}
+                            </p>
+                            {% endif %}
+                        </td>
                         <td class="custom-fila">
                             <form action="{% url 'carrito:actualizar' item.id %}" method="post">
                                 {% csrf_token %}
